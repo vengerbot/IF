@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Grade Feedback (If)</title>
+</head>
+<body>
+
+<button onclick="getGrade()">Enter Grade</button>
+
+<p id="output"></p>
+
+<script>
+function getGrade() {
+  let grade = prompt("Enter your grade (A, B, C, D, F):");
+
+  if (!grade) {
+    document.getElementById("output").innerHTML = "Please input a valid grade.";
+    return;
+  }
+
+  grade = grade.toUpperCase();
+
+  let message;
+
+  if (grade === "A" || grade === "B") {
+    message = "Excellent";
+  } else if (grade === "C") {
+    message = "You passed";
+  } else if (grade === "D") {
+    message = "Needs improvement";
+  } else if (grade === "F") {
+    message = "Failed";
+  } else {
+    message = "Please input a valid grade.";
+  }
+
+  document.getElementById("output").innerHTML = message;
+}
+</script>
+
+</body>
+</html>
